@@ -1,0 +1,18 @@
+class Solution {
+    public int totalFruit(int[] fruits) {
+        int maxlen=0,lastfruit=-1,secondlast=-1;
+        int currcount=0,lastfruitstreak=0;
+        for(int fruit:fruits){
+            if(fruit==lastfruit||fruit==secondlast) currcount++;
+            else currcount=lastfruitstreak+1;
+            if(fruit==lastfruit) lastfruitstreak++;
+            else{
+                lastfruitstreak=1;
+                secondlast=lastfruit;
+                lastfruit=fruit;
+            }
+            maxlen=Math.max(maxlen,currcount);
+        }
+        return maxlen;
+    }
+}
