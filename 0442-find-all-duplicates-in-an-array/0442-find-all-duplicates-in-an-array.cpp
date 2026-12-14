@@ -1,12 +1,15 @@
 class Solution {
 public:
     vector<int> findDuplicates(vector<int>& arr) {
-        unordered_map<int,int> freq;
-        for (int x:arr) freq[x]++;
-        vector<int> counts;
-        for (auto& [val,count]:freq){
-            if(count>1) counts.push_back(val);
+        vector<int> ans;
+        int n=arr.size();
+        int m=n+1;
+        for (int i=0;i<arr.size();i++){
+            arr[(arr[i]%m)-1]+=m;
         }
-        return counts;
+        for (int i=0;i<arr.size();i++){
+            if(arr[i]/m >1) ans.push_back(i+1);
+        }
+        return ans;
     }
 };
